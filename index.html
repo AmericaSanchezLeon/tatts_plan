@@ -4,30 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Tattoo Plans</title>
+  <meta name="description" content="Registro personal de tatuajes: tatuadores, ideas, presupuestos, fotos de referencia, metas y un mapa de dónde ya te tatuaste.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
 
 <section class="auth" id="authView" hidden>
-  <h1>Tattoo <span>Plans</span></h1>
+  <h1>Tattoo Plans</h1>
   <form id="authForm">
     <label class="field"><span>Tu correo</span><input id="authEmail" type="email" required autocomplete="email"></label>
-    <button class="btn" type="submit" id="authBtn">Enviarme link para entrar</button>
+    <button class="btn" type="submit" id="authBtn">Enviarme el link</button>
     <p class="note" id="authMsg" hidden></p>
   </form>
 </section>
 
 <section class="auth" id="setupView" hidden>
-  <h1>Tattoo <span>Plans</span></h1>
+  <h1>Tattoo Plans</h1>
   <p class="note">Falta configurar Supabase: copia <code>.env.example</code> a <code>.env</code> y llena <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_ANON_KEY</code>.</p>
 </section>
 
 <div class="wrap" id="appView" hidden>
-  <header>
+  <header class="bar">
     <div>
-      <h1>Tattoo <span>Plans</span></h1>
+      <h1>Tattoo Plans</h1>
       <p class="sub">Tatuadores, ideas, lugares y en qué va cada uno.</p>
     </div>
     <div class="head-actions">
@@ -37,43 +38,50 @@
   </header>
 
   <section class="stats" aria-label="Resumen">
-    <div class="stat"><b id="stTotal">–</b><small>Planes</small></div>
-    <div class="stat"><b id="stDone">–</b><small>Hechos</small></div>
-    <div class="stat"><b id="stPending">–</b><small>Pendientes</small></div>
-    <div class="stat"><b id="stPlaces">–</b><small>Países</small></div>
+    <div class="stat"><b id="stTotal">…</b><small>Planes</small></div>
+    <div class="stat"><b id="stDone">…</b><small>Hechos</small></div>
+    <div class="stat"><b id="stPending">…</b><small>Pendientes</small></div>
+    <div class="stat"><b id="stPlaces">…</b><small>Países</small></div>
   </section>
 
-  <section class="mapbox" aria-labelledby="mapTitle">
-    <div class="map-head">
-      <h2 id="mapTitle">Dónde me he tatuado · <b id="mapSum">–</b></h2>
-      <button class="chip" type="button" id="planToggle" aria-pressed="false"><span class="dot" style="--c:var(--s-idea)"></span>Mostrar planeados</button>
-    </div>
-    <div class="map"><svg id="mapSvg" viewBox="0 0 1000 395" role="img" aria-label="Mapa mundial con los lugares donde me he tatuado"><g id="mapLand"></g><g id="mapPins"></g></svg></div>
-    <div class="places" id="places"></div>
-    <p class="note" id="mapNote" hidden></p>
-  </section>
+  <div class="board">
+    <section class="mapbox" aria-labelledby="mapTitle">
+      <div class="map-head">
+        <div>
+          <h2 id="mapTitle">Dónde me he tatuado</h2>
+          <p class="caption" id="mapSum">…</p>
+        </div>
+        <button class="chip" type="button" id="planToggle" aria-pressed="false"><span class="dot" style="--c:var(--s-idea)"></span>Mostrar planeados</button>
+      </div>
+      <div class="map"><svg id="mapSvg" viewBox="0 0 1000 395" role="img" aria-label="Mapa mundial con los lugares donde me he tatuado"><g id="mapLand"></g><g id="mapPins"></g></svg></div>
+      <div class="places" id="places"></div>
+      <p class="note" id="mapNote" hidden></p>
+    </section>
 
-  <div class="cols">
-    <aside>
-      <h2>Metas</h2>
+    <aside aria-labelledby="goalsTitle">
+      <h2 id="goalsTitle">Metas</h2>
       <ul class="goals" id="goals"></ul>
       <p class="note" id="goalsEmpty" hidden>Todavía no hay metas. Escribe la primera abajo.</p>
       <form class="goal-add" id="goalForm">
         <input id="goalInput" placeholder="Ej. Tatuarme en Japón" aria-label="Nueva meta" maxlength="160">
-        <button class="btn" type="submit">Añadir</button>
+        <button class="btn ghost" type="submit">Añadir</button>
       </form>
     </aside>
-
-    <main>
-      <div class="toolbar" id="filters" role="group" aria-label="Filtrar por estado"></div>
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="empty">Cargando tus tatuajes…</div>
-    </main>
   </div>
+
+  <main aria-labelledby="ledgerTitle">
+    <div class="ledger-top">
+      <h2 id="ledgerTitle">Registro</h2>
+      <div class="toolbar" id="filters" role="group" aria-label="Filtrar por estado"></div>
+    </div>
+    <div class="ledger-head" aria-hidden="true"><span></span><span>Tatuador</span><span>Idea</span><span>País</span><span class="r">Presupuesto</span><span>Cuándo</span><span>Estado</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">Cargando tus tatuajes…</div>
+  </main>
 </div>
 
 <dialog id="det" aria-labelledby="detTitle"><div class="det" id="detBody"></div></dialog>
-<dialog id="lb" aria-label="Foto"><img id="lbImg" alt=""></dialog>
+<dialog id="lb" aria-label="Foto"><img id="lbImg" alt="Foto de referencia en grande" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></dialog>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form id="form" method="dialog">

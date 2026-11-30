@@ -177,14 +177,14 @@ function renderDetail() {
   if (!t) { if ($("det").open) $("det").close(); return; }
   const head = el("div", {}, el("h3", { id: "detTitle", text: t.artist || "Sin nombre" }));
   const ig = igLink(t.instagram);
-  if (ig) head.append(el("a", { class: "ig", href: ig.href, target: "_blank", rel: "noopener", text: ig.text + " ↗" }));
+  if (ig) head.append(el("a", { class: "ig", href: ig.href, target: "_blank", rel: "noopener", text: ig.text }));
   const top = el("div", { class: "det-head" }, head, el("div", { class: "actions" }, pillFor(t), el("button", { class: "icon", type: "button", "aria-label": "Cerrar", text: "✕", onclick: () => $("det").close() })));
   const kids = [top];
   kids.push(t.idea ? el("p", { class: "det-idea", text: t.idea }) : el("p", { class: "note", text: "Sin idea escrita todavía." }));
   kids.push(el("div", { class: "det-facts" }, fact("País", t.country), fact("Ciudad", t.city), fact("Parte", t.part), fact("Presupuesto", fmtBudget(t)), fact("Cuándo", t.when_text), fact("Cita", fmtDate(t.date))));
   if (t.notes) kids.push(el("p", { class: "det-notes", text: t.notes }));
   const ref = safeUrl(t.ref);
-  if (ref) kids.push(el("a", { class: "ig", href: ref, target: "_blank", rel: "noopener", text: "Ver referencias ↗" }));
+  if (ref) kids.push(el("a", { class: "ig", href: ref, target: "_blank", rel: "noopener", text: "Ver referencias" }));
   const grid = el("div", { class: "photos" });
   (t.photos || []).forEach((p) => {
     const src = photoSrc(p);

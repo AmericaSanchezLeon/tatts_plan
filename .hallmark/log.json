@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "almanac",
+  "axes": "mid/grotesk-sans/chromatic-magenta",
+  "hero": "none",
+  "nav": "top bar over a firm rule",
+  "footer": "none",
+  "imagery": "user photos in rows",
+  "photos": [],
+  "signature": "the register: tattoos as ruled ledger rows under the one map",
+  "sections": [
+   "bar",
+   "figures",
+   "map+goals",
+   "register"
+  ],
+  "waived": [
+   "39b"
+  ],
+  "prompt": "personal tattoo plans tracker",
+  "date": "2026-11-30"
+ }
+]
